@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学习计划清单</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Cpath d='M28 52l14 14 30-32' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- 顶部标题与学习进度 -->
+    <header class="hero">
+      <div class="hero-text">
+        <h1>📚 学习计划清单</h1>
+        <p id="todayText">今天也要按计划完成任务呀</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-ring">
+          <svg viewBox="0 0 120 120" width="96" height="96">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-center">
+            <strong id="percentText">0%</strong>
+            <span>完成率</span>
+          </div>
+        </div>
+        <div class="progress-stats">
+          <div><b id="statTotal">0</b><span>全部</span></div>
+          <div><b id="statActive">0</b><span>待完成</span></div>
+          <div><b id="statDone">0</b><span>已完成</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- 左侧：添加任务表单 -->
+      <section class="card form-card">
+        <h2>✏️ 添加新任务</h2>
+        <form id="taskForm" novalidate>
+          <label class="field">
+            <span>任务名称 <em>*</em></span>
+            <input type="text" id="titleInput" maxlength="60" placeholder="例如：完成高数第三章习题" autocomplete="off" />
+            <small class="error-msg" id="titleError"></small>
+          </label>
+
+          <label class="field">
+            <span>所属科目</span>
+            <input type="text" id="subjectInput" maxlength="20" placeholder="例如：高等数学" list="subjectList" autocomplete="off" />
+            <datalist id="subjectList"></datalist>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>优先级</span>
+              <select id="prioritySelect">
+                <option value="高">🔴 高</option>
+                <option value="中" selected>🟡 中</option>
+                <option value="低">🟢 低</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>截止日期</span>
+              <input type="date" id="dueInput" />
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">＋ 添加任务</button>
+          <button type="button" class="btn-ghost" id="sampleBtn">填入几条示例任务</button>
+        </form>
+      </section>
+
+      <!-- 右侧：筛选与任务列表 -->
+      <section class="card list-card">
+        <div class="list-toolbar">
+          <div class="tabs" id="filterTabs">
+            <button class="tab active" data-filter="all">全部</button>
+            <button class="tab" data-filter="active">待完成</button>
+            <button class="tab" data-filter="done">已完成</button>
+          </div>
+          <div class="toolbar-right">
+            <select id="subjectFilter" title="按科目筛选">
+              <option value="all">全部科目</option>
+            </select>
+            <button class="btn-text" id="clearDoneBtn">清除已完成</button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 搜索任务名称或科目…" />
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">🗒️</div>
+          <p id="emptyText">还没有任务，先在左边添加一条吧～</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>数据自动保存在当前浏览器（localStorage），刷新或关闭后再打开不会丢失。</p>
+    </footer>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="alert"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
